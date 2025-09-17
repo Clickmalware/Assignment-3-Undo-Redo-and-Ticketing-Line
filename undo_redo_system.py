@@ -3,7 +3,33 @@ from node import Node
 
 # Implement your Stack class here
 class Stack:
-    pass # delete this line
+    def __init__(self):
+        self.top = None
+#push(value): Adds a new Node with the provided value to the top of the stack
+    def push(self, value):
+        new_node = Node(value)
+        new_node.next = self.top
+        self.top = new_node
+#pop(): Removes the Node at the top of the stack and returns the value.
+    def pop(self):
+        if self.is_empty():
+            return None
+        popped_value = self.top.value
+        self.top = self.top.next
+        return popped_value
+#peek(): Returns the value of the Node on the top without removing it.
+    def peek(self):
+        if self.is_empty():
+            return None
+        return self.top.value
+#print_stack(): Prints out the current stack contents.
+    def print_stack(self):
+        current = self.top
+        stack_values = []
+        while current:
+            stack_values.append(current.value)
+            current = current.next
+        print(" -> ".join(stack_values) if stack_values else "Stack is empty")
 
 def run_undo_redo():
     # Create instances of the Stack class for undo and redo
