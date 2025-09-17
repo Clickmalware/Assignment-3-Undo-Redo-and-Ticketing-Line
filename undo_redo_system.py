@@ -33,6 +33,9 @@ class Stack:
 
 def run_undo_redo():
     # Create instances of the Stack class for undo and redo
+    undo_stack = Stack()
+    redo_stack = Stack()
+
     
 
     while True:
@@ -48,30 +51,35 @@ def run_undo_redo():
         if choice == "1":
             action = input("Describe the action (e.g., Insert 'a'): ")
             # Push the action onto the undo stack and clear the redo stack
-
-
+            undo_stack.push(action)
+            redo_stack = Stack()  # Clear the redo stack
             print(f"Action performed: {action}")
+
         elif choice == "2":
             # Pop an action from the undo stack and push it onto the redo stack
-            pass # delete this line
-            
+            if undo_stack.is_empty():
+                print("No actions to undo.")
+            else:
+                action = undo_stack.pop()
+                redo_stack.push(action)
+                print(f"Action undone: {action}")   
 
         elif choice == "3":
             # Pop an action from the redo stack and push it onto the undo stack
-            pass # delete this line
-
+            if redo_stack.is_empty():
+                print("No actions to redo.")
+            else:
+                action = redo_stack.pop()
+                undo_stack.push(action)
+                print(f"Action redone: {action}")   
 
         elif choice == "4":
             # Print the undo stack
-            print("\nUndo Stack:")
-            
-            
+            print("\nUndo Stack: "+ undo_stack.print_stack())
 
         elif choice == "5":
             # Print the redo stack
-            print("\nRedo Stack:")
-            
-            
+            print("\nRedo Stack: " + redo_stack.print_stack())
             
         elif choice == "6":
             print("Exiting Undo/Redo Manager.")
