@@ -1,0 +1,9 @@
+Why is a stack the right choice for undo/redo?
+    Stacks is the correct way of structuring this code as it a great resource in storing changes made to allow the undo
+and redo options. It uses last in first out methods to store the data to assist with data manipulation.
+Why is a queue better suited for the help desk?
+    I would say say that the queue system is better as it uses method of a First In, First Out.  This makes the most sense as you want to assist 
+the fist in line. 
+How do your implementations differ from Python’s built-in lists?
+    Where list are structured and typical order isnt important as is in stack and queue that we used. The design of a list is store and query typically,
+as a queue we focus on order of input.
